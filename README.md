@@ -3,6 +3,11 @@
 참여자 인원수와 이름을 입력하면 무작위 사다리를 만들어 결과를 뽑아주는 웹 게임입니다.
 Python(Flask)으로 사다리 로직을 처리하고, 브라우저(Canvas + Web Audio)에서 애니메이션, 팡파레, 색종이 효과를 보여줍니다.
 
+## 🌐 데모
+
+- **배포 주소**: https://sadari-game-pi.vercel.app
+- **GitHub 저장소**: https://github.com/tolay1004/sadari-game
+
 ## ✨ 주요 기능
 
 - **참여자 인원수 입력** (2 ~ 10명)
