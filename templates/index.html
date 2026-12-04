@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>사다리타기 게임</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>🪜 사다리타기</h1>
+    <p class="subtitle">인원수와 이름을 입력하고 사다리를 시작하세요!</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="row">
+        <label for="count">참여자 인원수</label>
+        <input type="number" id="count" min="{{ min_players }}" max="{{ max_players }}" value="4">
+        <button id="btn-make" class="btn">입력칸 만들기</button>
+      </div>
+
+      <div id="players" class="players hidden"></div>
+
+      <div class="row center">
+        <button id="btn-start" class="btn primary hidden">🎲 사다리 시작!</button>
+      </div>
+    </section>
+
+    <section id="stage" class="panel hidden">
+      <div class="board-wrap">
+        <canvas id="ladder"></canvas>
+      </div>
+      <div class="row center">
+        <button id="btn-retry" class="btn">🔄 다시 뽑기</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 최종 결과 팝업 -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <div class="trophy">🏆</div>
+      <h2>🎉 최종 결정 🎉</h2>
+      <table id="result-table"></table>
+      <button id="btn-close" class="btn primary">확인</button>
+    </div>
+  </div>
+
+  <!-- 축하 색종이(confetti) 효과 -->
+  <canvas id="confetti"></canvas>
+
+  <script src="{{ url_for('static', filename='js/game.js') }}" defer></script>
+</body>
+</html>
